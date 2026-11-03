@@ -1,0 +1,19 @@
+{%- comment -%}Table of pages and resources carrying a tag. Usage: include components/tagged_items.html tag="RFID"{%- endcomment -%}
+{%- assign tag = include.tag -%}
+{%- assign tagged_pages = site.pages | where_exp: "p", "p.tags contains tag" -%}
+{%- assign tagged_resources = site.resources | where_exp: "r", "r.tags contains tag" -%}
+<div class="table-wrapper">
+  <table class="display">
+    <thead>
+      <tr><th>Title</th><th>Section</th></tr>
+    </thead>
+    <tbody>
+      {% for p in tagged_pages %}
+      <tr><td><a href="{{ p.url | relative_url }}">{{ p.title }}</a></td><td>{{ p.parent }}</td></tr>
+      {% endfor %}
+      {% for r in tagged_resources %}
+      <tr><td><a href="{{ r.link }}">{{ r.title }}</a></td><td>Resource</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

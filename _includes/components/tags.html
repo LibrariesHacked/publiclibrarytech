@@ -1,0 +1,7 @@
+{%- if page.tags and page.tags.size > 0 -%}
+<div class="metatags">
+  {% for tag in page.tags %}
+  <p class="label"><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a></p>
+  {% endfor %}
+</div>
+{%- endif -%}

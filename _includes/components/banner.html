@@ -1,0 +1,6 @@
+{%- assign banner = site.data.brand.announcement -%}
+{%- if banner.enabled and banner.text -%}
+<div class="announcement">
+  {%- if banner.link -%}<a href="{{ banner.link | relative_url }}">{{ banner.text }}</a>{%- else -%}{{ banner.text }}{%- endif -%}
+</div>
+{%- endif -%}

@@ -1,0 +1,5 @@
+<style>:root { --plt-brand: {{ site.data.brand.colour | default: '#1565c0' }}; }</style>
+{%- assign analytics = site.data.brand.analytics -%}
+{%- if analytics.enabled and analytics.script_url and analytics.website_id -%}
+<script defer src="{{ analytics.script_url }}" data-website-id="{{ analytics.website_id }}"></script>
+{%- endif -%}

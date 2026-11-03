@@ -1,0 +1,14 @@
+---
+layout: enhanced
+---
+
+{{ content }}
+
+{% case page.list %}
+{% when 'resources' %}
+{% include components/resources.html topic=page.topic %}
+{% when 'procurements' %}
+{% include components/procurements.html %}
+{% when 'suppliers' %}
+{% include components/suppliers.html %}
+{% endcase %}

@@ -1,0 +1,16 @@
+{%- if site.data.brand.carbon_badge -%}
+<div id="wcb" class="carbonbadge"></div>
+<script src="https://unpkg.com/website-carbon-badges@1.1.3/b.min.js" defer></script>
+{%- endif -%}
+
+{%- if site.data.brand.footer_links -%}
+<p class="text-small mb-0">
+  {%- for link in site.data.brand.footer_links -%}
+  <a href="{{ link.url | relative_url }}">{{ link.label }}</a>{% unless forloop.last %} &middot; {% endunless %}
+  {%- endfor -%}
+</p>
+{%- endif -%}
+
+{%- if site.footer_content -%}
+<p class="text-small text-grey-dk-100 mb-0">{{ site.footer_content }}</p>
+{%- endif -%}

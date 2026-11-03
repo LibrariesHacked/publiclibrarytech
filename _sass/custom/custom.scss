@@ -1,0 +1,100 @@
+// Brand colour comes from _data/brand.yml via --plt-brand (set in head_custom.html)
+a,
+.nav-list-expander,
+.icon {
+  color: var(--plt-brand, #1565c0) !important;
+}
+
+.site-footer {
+  color: #5c5962 !important;
+}
+
+.table-wrapper {
+  box-shadow: none !important;
+}
+
+table.display td {
+  background-color: #f5f6fa;
+}
+
+.announcement {
+  background-color: #fff8c5;
+  border: 1px solid #eadd7a;
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.metatags {
+  background-color: #f5f6fa;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #eeebee;
+
+  p.label {
+    margin: 2px;
+    font-weight: bold;
+    text-transform: none;
+    background-color: var(--plt-brand, #1565c0) !important;
+
+    a {
+      color: #fff !important;
+    }
+  }
+}
+
+.sponsors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+
+  img {
+    max-height: 60px;
+    width: auto;
+  }
+}
+
+.source-note {
+  margin-top: 2rem;
+  color: #5c5962;
+}
+
+#wcb {
+  background-color: #fff;
+  padding: 6px;
+}
+
+#wcb_a {
+  color: #fff !important;
+}
+
+@media (min-width: 50rem) {
+  .nav-list .nav-list-item {
+    font-size: 0.9rem !important;
+  }
+}
+
+.pdf-print {
+  display: block;
+  text-align: center;
+
+  button {
+    background-color: var(--plt-brand, #1565c0);
+    border: 1px solid var(--plt-brand, #1565c0);
+    color: white;
+    border-radius: 3px;
+    padding: 1em;
+    margin: 1em;
+    font-weight: bold;
+    font-size: 1.2em;
+    cursor: pointer;
+  }
+}
+
+@media print {
+  .pdf-print,
+  #remark42 {
+    display: none;
+  }
+}

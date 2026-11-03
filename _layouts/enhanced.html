@@ -1,0 +1,16 @@
+---
+layout: default
+---
+
+{% include components/banner.html %}
+
+{{ content }}
+
+{% if page.source_url %}
+<p class="text-small source-note">
+  Originally published{% if page.source %} on {{ page.source }}{% endif %}{% if page.original_date %}, {{ page.original_date | date: "%-d %B %Y" }}{% endif %}:
+  <a href="{{ page.source_url }}">{{ page.source_url }}</a>
+</p>
+{% endif %}
+
+{% include components/tags.html %}

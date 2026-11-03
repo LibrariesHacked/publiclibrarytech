@@ -1,0 +1,27 @@
+{%- comment -%}Table of procurement notices, newest first.{%- endcomment -%}
+{%- assign items = site.procurements | sort: "date" | reverse -%}
+{%- if items.size > 0 -%}
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Authority</th><th>Supplier and system</th><th>Type</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+      {% for p in items %}
+      <tr>
+        <td>{{ p.date | date: "%-d %b %Y" }}</td>
+        <td>
+          {%- if p.link %}<a href="{{ p.link }}">{{ p.authority }}</a>{% else %}{{ p.authority }}{% endif %}
+          {%- if p.summary %}<br /><span class="text-small">{{ p.summary }}</span>{% endif %}
+        </td>
+        <td>{{ p.supplier }}{% if p.system %} ({{ p.system }}){% endif %}</td>
+        <td>{{ p.type }}</td>
+        <td>{{ p.value }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{%- else -%}
+<p>No procurement notices have been added yet.</p>
+{%- endif -%}

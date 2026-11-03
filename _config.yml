@@ -1,0 +1,51 @@
+title: Public library technology
+description: A starting point for anyone interested in technology in UK public libraries
+theme: just-the-docs
+
+logo: "/assets/images/logo.svg"
+color_scheme: light
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "Back to top"
+gh_edit_link: false
+
+footer_content: "Content on Public library technology is licensed under CC0 1.0 Universal. Please refer to re-use permissions on third party content linked to from this site."
+
+callouts:
+  synopsis:
+    color: yellow
+
+collections:
+  metatags:
+    output: false
+  resources:
+    output: false
+  procurements:
+    output: false
+  suppliers:
+    output: false
+
+# Brand colour, analytics, sponsors, banner and footer links are in _data/brand.yml
+defaults:
+  - scope: { path: "", type: pages }
+    values: { layout: enhanced }
+  - scope: { path: news, type: pages }
+    values: { layout: dated }
+  - scope: { path: webinars, type: pages }
+    values: { layout: dated }
+  - scope: { path: viewpoints, type: pages }
+    values: { layout: viewpoint }
+
+just_the_docs:
+  collections:
+    metatags:
+      name: Metatags
+      nav_exclude: true
+      search_exclude: true
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

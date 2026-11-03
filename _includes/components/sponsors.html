@@ -1,0 +1,10 @@
+{%- assign sponsors = site.data.brand.sponsors -%}
+{%- if sponsors and sponsors.size > 0 -%}
+<div class="sponsors">
+  {% for s in sponsors %}
+  <a href="{{ s.url }}">
+    {%- if s.logo -%}<img src="{{ s.logo | relative_url }}" alt="{{ s.alt | default: s.name }}" />{%- else -%}{{ s.name }}{%- endif -%}
+  </a>
+  {% endfor %}
+</div>
+{%- endif -%}

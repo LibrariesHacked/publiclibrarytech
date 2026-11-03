@@ -1,0 +1,36 @@
+# Editable in the CMS under "Site settings". Placeholder values below.
+colour: "#1565c0"
+
+announcement:
+  enabled: false
+  text: "Announcement text goes here."
+  link: ""
+
+analytics:
+  enabled: false
+  script_url: "https://analytics.example.org/script.js"
+  website_id: "REPLACE-WITH-WEBSITE-ID"
+  share_url: ""
+
+carbon_badge: true
+
+comments:
+  enabled: false
+  host: ""
+  site_id: ""
+
+footer_links:
+  - label: Tags
+    url: /tags/
+  - label: Privacy
+    url: /privacy/
+  - label: Accessibility
+    url: /accessibility/
+
+systems_data_url: ""
+
+sponsors:
+  - name: Sponsor name
+    url: "https://example.org"
+    logo: ""
+    alt: "Sponsor name logo"

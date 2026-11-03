@@ -1,0 +1,26 @@
+{%- comment -%}Lists every metatag in use, then the pages and resources under each.{%- endcomment -%}
+{%- assign used = "" | split: "" -%}
+{%- for tag in site.metatags -%}
+  {%- assign t = tag.title -%}
+  {%- assign n_pages = site.pages | where_exp: "p", "p.tags contains t" | size -%}
+  {%- assign n_resources = site.resources | where_exp: "r", "r.tags contains t" | size -%}
+  {%- assign n = n_pages | plus: n_resources -%}
+  {%- if n > 0 -%}{%- assign used = used | push: tag -%}{%- endif -%}
+{%- endfor -%}
+
+{%- if used.size > 0 -%}
+<h2>Tags</h2>
+<div class="metatags">
+  {% for tag in used %}
+  <p class="label"><a href="#{{ tag.title | slugify }}">{{ tag.title }}</a></p>
+  {% endfor %}
+</div>
+
+<h2>Pages by tag</h2>
+{% for tag in used %}
+<h3 id="{{ tag.title | slugify }}">{{ tag.title }}</h3>
+{% include components/tagged_items.html tag=tag.title %}
+<p><a href="#top">{{ site.back_to_top_text }}</a></p>
+<hr />
+{% endfor %}
+{%- endif -%}

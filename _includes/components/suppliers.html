@@ -1,0 +1,26 @@
+{%- comment -%}Directory of library system suppliers.{%- endcomment -%}
+{%- assign items = site.suppliers | sort: "title" -%}
+{%- if items.size > 0 -%}
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr><th>Supplier</th><th>Products</th><th>Owner</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for s in items %}
+      <tr>
+        <td>
+          {%- if s.website %}<a href="{{ s.website }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}
+          {%- if s.summary %}<br /><span class="text-small">{{ s.summary }}</span>{% endif %}
+        </td>
+        <td>{{ s.products | join: ", " }}</td>
+        <td>{{ s.owner }}</td>
+        <td>{{ s.status }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{%- else -%}
+<p>No suppliers have been added yet.</p>
+{%- endif -%}

@@ -1,0 +1,18 @@
+---
+layout: enhanced
+---
+
+<div class="viewpoint">
+  {% unless page.has_children %}
+  <h1>{{ page.title }}</h1>
+  {% if page.date %}<h4>{{ page.date | date: "%-d %B %Y" }}</h4>{% endif %}
+  {% endunless %}
+  {{ content }}
+</div>
+
+{% unless page.has_children %}
+<div class="pdf-print">
+  <button type="button" onclick="window.print();">Print or save as PDF</button>
+</div>
+{% include components/comments.html %}
+{% endunless %}
