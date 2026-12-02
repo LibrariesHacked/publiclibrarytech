@@ -4,7 +4,11 @@ layout: default
 
 {% include components/banner.html %}
 
-{{ content }}
+{% if page.layout == 'dated' or page.layout == 'dated_listing' or page.layout == 'data_list' or page.layout == 'viewpoint' or page.editorial_reviewed %}
+  {{ content }}
+{% else %}
+  <p>Content to be added.</p>
+{% endif %}
 
 {% if page.source_url %}
 <p class="text-small source-note">

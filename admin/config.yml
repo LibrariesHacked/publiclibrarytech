@@ -17,6 +17,7 @@ aliases:
   - &DATE { label: Date, name: date, widget: datetime, default: "{{now}}" }
   - &SYNOPSIS { label: Synopsis, name: synopsis, widget: markdown, required: false }
   - &PUBLISHED { label: Published, name: published, widget: boolean, default: true }
+  - &REVIEWED { label: Editorially reviewed, name: editorial_reviewed, widget: boolean, default: false, required: false, hint: "Enable after checking the content and its sources." }
   - &TAGS
     label: Metadata tags
     name: tags
@@ -29,6 +30,11 @@ aliases:
   - &SOURCE_URL { label: Original source URL, name: source_url, widget: string, required: false }
   - &SOURCE { label: Original source name, name: source, widget: string, required: false }
   - &ORIGINAL_DATE { label: Original publication date, name: original_date, widget: date, required: false }
+  - &LAYOUT { label: Layout, name: layout, widget: string, required: false }
+  - &LIST { label: List type, name: list, widget: string, required: false }
+  - &TOPIC { label: Resource topic, name: topic, widget: string, required: false }
+  - &NAV_ORDER { label: Menu order, name: nav_order, widget: number, value_type: int, required: false }
+  - &NAV_EXCLUDE { name: nav_exclude, widget: hidden, default: true }
   - &TOPICS
     label: Topics (sections the resource appears under)
     name: topics
@@ -61,9 +67,12 @@ aliases:
   - &SECTION_INDEX_FIELDS
     - *TITLE
     - *BODY
+    - *REVIEWED
     - *TAGS
     - *PUBLISHED
     - { label: Menu order, name: nav_order, widget: number, value_type: int, min: 0 }
+    - *LAYOUT
+    - { name: has_children, widget: hidden, default: true }
 
 collections:
   - name: settings
@@ -125,11 +134,11 @@ collections:
   - name: section_pages
     label: Section pages
     files:
-      - { name: home, label: Home, file: index.md, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED] }
-      - { name: privacy, label: Privacy policy, file: privacy.md, fields: [*TITLE, *BODY] }
-      - { name: accessibility, label: Accessibility statement, file: accessibility.md, fields: [*TITLE, *BODY] }
-      - { name: analytics_page, label: Analytics page, file: analytics.md, fields: [*TITLE, *BODY] }
-      - { name: tags_page, label: Browse tags page, file: tags.md, fields: [*TITLE, *BODY] }
+      - { name: home, label: Home, file: index.md, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *NAV_ORDER, *NAV_EXCLUDE] }
+      - { name: privacy, label: Privacy policy, file: privacy.md, fields: [*TITLE, *BODY, *REVIEWED, *NAV_EXCLUDE] }
+      - { name: accessibility, label: Accessibility statement, file: accessibility.md, fields: [*TITLE, *BODY, *REVIEWED, *NAV_EXCLUDE] }
+      - { name: analytics_page, label: Analytics page, file: analytics.md, fields: [*TITLE, *BODY, *REVIEWED, *LAYOUT, *NAV_EXCLUDE] }
+      - { name: tags_page, label: Browse tags page, file: tags.md, fields: [*TITLE, *BODY, *REVIEWED, *LAYOUT, *NAV_EXCLUDE] }
       - { name: news_index, label: News, file: news/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: webinars_index, label: Webinars, file: webinars/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: briefing_papers_index, label: Briefing papers, file: briefing-papers/index.md, fields: *SECTION_INDEX_FIELDS }
@@ -161,6 +170,7 @@ collections:
       - *TITLE
       - { label: Hint text, name: hint, widget: string, required: false }
       - *BODY
+      - *REVIEWED
 
   - name: resources
     label: Resources (links with metadata)
@@ -178,6 +188,7 @@ collections:
       - { label: Publisher or author, name: publisher, widget: string, required: false }
       - { label: Date, name: date, widget: date, required: false }
       - { label: Summary, name: summary, widget: text, required: false }
+      - *REVIEWED
       - *TOPICS
       - *TAGS
       - { label: Archived copy link, name: archive_link, widget: string, required: false }
@@ -188,7 +199,7 @@ collections:
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     filter: { field: parent, value: News }
-    fields: [*TITLE, *DATE, *SYNOPSIS, *TAGS, *BODY, *PUBLISHED, *SOURCE_URL, *SOURCE, { name: parent, widget: hidden, default: News }]
+    fields: [*TITLE, *DATE, *SYNOPSIS, *TAGS, *BODY, *REVIEWED, *PUBLISHED, *SOURCE_URL, *SOURCE, { name: parent, widget: hidden, default: News }]
 
   - name: webinar_pages
     label: Webinar pages
@@ -196,29 +207,29 @@ collections:
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     filter: { field: parent, value: Webinars }
-    fields: [*TITLE, *DATE, *SYNOPSIS, *TAGS, *BODY, *PUBLISHED, { name: parent, widget: hidden, default: Webinars }]
+    fields: [*TITLE, *DATE, *SYNOPSIS, *TAGS, *BODY, *REVIEWED, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, { name: parent, widget: hidden, default: Webinars }]
 
-  - { name: briefing_papers, label: Briefing papers, folder: briefing-papers, create: true, filter: { field: parent, value: Briefing papers }, fields: [*TITLE, *DATE, *TAGS, *BODY, *PUBLISHED, { name: parent, widget: hidden, default: Briefing papers }] }
-  - { name: viewpoints, label: Viewpoints, folder: viewpoints, create: true, filter: { field: parent, value: Viewpoints }, fields: [*TITLE, *DATE, *TAGS, *BODY, *PUBLISHED, { name: parent, widget: hidden, default: Viewpoints }] }
+  - { name: briefing_papers, label: Briefing papers, folder: briefing-papers, create: true, filter: { field: parent, value: Briefing papers }, fields: [*TITLE, *DATE, *TAGS, *BODY, *REVIEWED, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, { name: parent, widget: hidden, default: Briefing papers }] }
+  - { name: viewpoints, label: Viewpoints, folder: viewpoints, create: true, filter: { field: parent, value: Viewpoints }, fields: [*TITLE, *DATE, *TAGS, *BODY, *REVIEWED, *PUBLISHED, { name: parent, widget: hidden, default: Viewpoints }] }
 
   # Subject sections: one line each. Pages in the folder with a matching parent appear here.
-  - { name: systems_used, label: Systems used pages, folder: systems-used, create: true, filter: { field: parent, value: Systems used }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Systems used }] }
-  - { name: library_management_systems, label: Library management systems pages, folder: library-management-systems, create: true, filter: { field: parent, value: Library management systems }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Library management systems }] }
-  - { name: self_service, label: Self service pages, folder: self-service, create: true, filter: { field: parent, value: Self service and staff-less libraries }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Self service and staff-less libraries }] }
-  - { name: access_systems, label: Access systems pages, folder: access-systems, create: true, filter: { field: parent, value: Access systems }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Access systems }] }
-  - { name: booking_systems, label: Booking systems pages, folder: booking-systems, create: true, filter: { field: parent, value: Booking systems }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Booking systems }] }
-  - { name: archive_systems, label: Archive systems pages, folder: archive-systems, create: true, filter: { field: parent, value: Archive systems }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Archive systems }] }
-  - { name: wi_fi, label: Wi-Fi pages, folder: wi-fi, create: true, filter: { field: parent, value: Wi-Fi }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Wi-Fi }] }
-  - { name: community_engagement, label: Community engagement pages, folder: community-engagement, create: true, filter: { field: parent, value: Community engagement }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Community engagement }] }
-  - { name: consortia, label: Consortia pages, folder: consortia, create: true, filter: { field: parent, value: Consortia }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Consortia }] }
-  - { name: national_catalogue, label: National catalogue pages, folder: national-catalogue, create: true, filter: { field: parent, value: National catalogue and digital infrastructure }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: National catalogue and digital infrastructure }] }
-  - { name: open_source, label: Open source pages, folder: open-source, create: true, filter: { field: parent, value: Open source }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Open source }] }
-  - { name: open_data, label: Open data pages, folder: open-data, create: true, filter: { field: parent, value: Open data }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Open data }] }
-  - { name: public_lending_right, label: Public lending right pages, folder: public-lending-right, create: true, filter: { field: parent, value: Public lending right }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Public lending right }] }
-  - { name: artificial_intelligence, label: Artificial intelligence pages, folder: artificial-intelligence, create: true, filter: { field: parent, value: Artificial intelligence }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Artificial intelligence }] }
-  - { name: strategy_and_policy, label: Strategy and policy pages, folder: strategy-and-policy, create: true, filter: { field: parent, value: Strategy and policy }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Strategy and policy }] }
-  - { name: websites, label: "Websites, accessibility and security pages", folder: websites, create: true, filter: { field: parent, value: "Websites, accessibility and security" }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: "Websites, accessibility and security" }] }
-  - { name: procurement, label: Procurement pages, folder: procurement, create: true, filter: { field: parent, value: Procurement and business cases }, fields: [*TITLE, *BODY, *TAGS, *PUBLISHED, { name: parent, widget: hidden, default: Procurement and business cases }] }
+  - { name: systems_used, label: Systems used pages, folder: systems-used, create: true, filter: { field: parent, value: Systems used }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Systems used }] }
+  - { name: library_management_systems, label: Library management systems pages, folder: library-management-systems, create: true, filter: { field: parent, value: Library management systems }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Library management systems }] }
+  - { name: self_service, label: Self service pages, folder: self-service, create: true, filter: { field: parent, value: Self service and staff-less libraries }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Self service and staff-less libraries }] }
+  - { name: access_systems, label: Access systems pages, folder: access-systems, create: true, filter: { field: parent, value: Access systems }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Access systems }] }
+  - { name: booking_systems, label: Booking systems pages, folder: booking-systems, create: true, filter: { field: parent, value: Booking systems }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Booking systems }] }
+  - { name: archive_systems, label: Archive systems pages, folder: archive-systems, create: true, filter: { field: parent, value: Archive systems }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Archive systems }] }
+  - { name: wi_fi, label: Wi-Fi pages, folder: wi-fi, create: true, filter: { field: parent, value: Wi-Fi }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Wi-Fi }] }
+  - { name: community_engagement, label: Community engagement pages, folder: community-engagement, create: true, filter: { field: parent, value: Community engagement }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Community engagement }] }
+  - { name: consortia, label: Consortia pages, folder: consortia, create: true, filter: { field: parent, value: Consortia }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Consortia }] }
+  - { name: national_catalogue, label: National catalogue pages, folder: national-catalogue, create: true, filter: { field: parent, value: National catalogue and digital infrastructure }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: National catalogue and digital infrastructure }] }
+  - { name: open_source, label: Open source pages, folder: open-source, create: true, filter: { field: parent, value: Open source }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Open source }] }
+  - { name: open_data, label: Open data pages, folder: open-data, create: true, filter: { field: parent, value: Open data }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Open data }] }
+  - { name: public_lending_right, label: Public lending right pages, folder: public-lending-right, create: true, filter: { field: parent, value: Public lending right }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Public lending right }] }
+  - { name: artificial_intelligence, label: Artificial intelligence pages, folder: artificial-intelligence, create: true, filter: { field: parent, value: Artificial intelligence }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Artificial intelligence }] }
+  - { name: strategy_and_policy, label: Strategy and policy pages, folder: strategy-and-policy, create: true, filter: { field: parent, value: Strategy and policy }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Strategy and policy }] }
+  - { name: websites, label: "Websites, accessibility and security pages", folder: websites, create: true, filter: { field: parent, value: "Websites, accessibility and security" }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: "Websites, accessibility and security" }] }
+  - { name: procurement, label: Procurement pages, folder: procurement, create: true, filter: { field: parent, value: Procurement and business cases }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Procurement and business cases }] }
 
   # Structured records shown as tables on the site.
   - name: suppliers
@@ -235,6 +246,7 @@ collections:
       - { label: Status, name: status, widget: select, options: [Active, Acquired, Closed], default: Active }
       - { label: Summary, name: summary, widget: text, required: false }
       - *BODY
+      - *REVIEWED
 
   - name: procurements
     label: Procurement notices
@@ -254,3 +266,4 @@ collections:
       - { label: Notice or document link, name: link, widget: string, required: false }
       - { label: Summary, name: summary, widget: text, required: false }
       - *BODY
+      - *REVIEWED

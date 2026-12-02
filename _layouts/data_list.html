@@ -2,7 +2,7 @@
 layout: enhanced
 ---
 
-{{ content }}
+{% if page.editorial_reviewed %}{{ content }}{% endif %}
 
 {% case page.list %}
 {% when 'resources' %}

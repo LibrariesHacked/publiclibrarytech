@@ -1,5 +1,5 @@
 {%- comment -%}Table of procurement notices, newest first.{%- endcomment -%}
-{%- assign items = site.procurements | sort: "date" | reverse -%}
+{%- assign items = site.procurements | where: "editorial_reviewed", true | sort: "date" | reverse -%}
 {%- if items.size > 0 -%}
 <div class="table-wrapper">
   <table>

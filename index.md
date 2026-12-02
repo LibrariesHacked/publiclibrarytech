@@ -31,6 +31,8 @@ To contribute, contact the community editors at [contact email].
 
 [Editor name and one-line biography.]
 
+{% if site.data.brand.sponsors.size > 0 %}
 ## Sponsors
 
 {% include components/sponsors.html %}
+{% endif %}

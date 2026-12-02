@@ -5,6 +5,9 @@ layout: enhanced
 <h1>{{ page.title }}</h1>
 <h4>{{ page.date | date: "%-d %B %Y" }}</h4>
 
-{% include components/synopsis.html %}
-
-{{ content }}
+{% if page.editorial_reviewed %}
+	{% include components/synopsis.html %}
+	{{ content }}
+{% else %}
+	<p>Content to be added.</p>
+{% endif %}

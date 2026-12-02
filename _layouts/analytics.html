@@ -2,7 +2,7 @@
 layout: default
 ---
 
-{{ content }}
+{% if page.editorial_reviewed %}{{ content }}{% else %}<p>Content to be added.</p>{% endif %}
 
 {% if site.data.brand.analytics.share_url %}
 <iframe src="{{ site.data.brand.analytics.share_url }}" title="Site analytics" width="100%" height="500px"></iframe>

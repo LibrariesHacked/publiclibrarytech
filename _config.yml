@@ -4,7 +4,7 @@ theme: just-the-docs
 
 logo: "/assets/images/logo.svg"
 color_scheme: light
-search_enabled: true
+search_enabled: false
 heading_anchors: true
 back_to_top: true
 back_to_top_text: "Back to top"
@@ -29,7 +29,7 @@ collections:
 # Brand colour, analytics, sponsors, banner and footer links are in _data/brand.yml
 defaults:
   - scope: { path: "", type: pages }
-    values: { layout: enhanced }
+    values: { layout: enhanced, search_exclude: true }
   - scope: { path: news, type: pages }
     values: { layout: dated }
   - scope: { path: webinars, type: pages }

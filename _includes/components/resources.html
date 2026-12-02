@@ -12,7 +12,7 @@
         <td>
           <a href="{{ r.link }}">{{ r.title }}</a>
           {%- if r.archive_link %} (<a href="{{ r.archive_link }}">archived copy</a>){% endif %}
-          {%- if r.summary %}<br /><span class="text-small">{{ r.summary }}</span>{% endif %}
+          {%- if r.editorial_reviewed and r.summary %}<br /><span class="text-small">{{ r.summary }}</span>{% endif %}
         </td>
         <td>{{ r.type }}</td>
         <td>{{ r.publisher }}</td>

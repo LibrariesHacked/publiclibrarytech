@@ -29,8 +29,4 @@ footer_links:
 
 systems_data_url: ""
 
-sponsors:
-  - name: Sponsor name
-    url: "https://example.org"
-    logo: ""
-    alt: "Sponsor name logo"
+sponsors: []

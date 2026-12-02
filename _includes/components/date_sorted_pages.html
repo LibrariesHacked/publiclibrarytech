@@ -9,7 +9,7 @@ Usage: {% include components/date_sorted_pages.html date_field="date_added" %}
   <li>
     <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
     {%- if item[field] %} <span class="text-grey-dk-000">{{ item[field] | date: "%-d %B %Y" }}</span>{% endif %}
-    {%- if item.synopsis %}<div>{{ item.synopsis | markdownify }}</div>{% endif %}
+    {%- if item.editorial_reviewed and item.synopsis %}<div>{{ item.synopsis | markdownify }}</div>{% endif %}
   </li>
   {% endfor %}
 </ul>

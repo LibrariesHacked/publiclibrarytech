@@ -2,6 +2,6 @@
 layout: default
 ---
 
-{{ content }}
+{% if page.editorial_reviewed %}{{ content }}{% endif %}
 
 {% include components/site_tags.html %}
