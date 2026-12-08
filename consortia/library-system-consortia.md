@@ -17,14 +17,14 @@ Contract awards are listed under {% link procurement/procurement-notices.md %}. 
 | Yorkshire and Humber | 15 authorities including Barnsley, Hull, Kirklees, Leeds, Rotherham, Sheffield and York | SirsiDynix | Framework agreement 2019; seven authorities in use or committed at August 2020 |
 | Wales | 22 local authorities and Grwp Llandrillo Menai | Axiell | Selected 2024; national contract first awarded September 2015 |
 | EMLIB | Leicestershire, Derby, Derbyshire, Nottingham, Inspire (Nottinghamshire), Rutland | Axiell | Procured 2024 |
-| Libraries West | Bath and North East Somerset, Bristol, Dorset, North Somerset, Poole, Somerset, South Gloucestershire | Axiell | Selected 2024, moving from SirsiDynix |
-| Black Country | Dudley, Sandwell, Walsall, Wolverhampton | Capita | 2015 Innovative award cancelled; re-tendered 2016 to Capita |
+| Libraries West | Bath and North East Somerset, BCP (formerly Poole), Bristol, Dorset, North Somerset, Somerset, South Gloucestershire | Axiell | Selected 2024, moving from SirsiDynix |
+| Black Country | Dudley, Sandwell, Walsall, Wolverhampton | ESS (was Capita) | 2015 Innovative award cancelled; re-tendered 2016 to Capita |
 | SCoPL (Scotland) | Angus, Perth and Kinross, Aberdeen City, Aberdeenshire, North Ayrshire, High Life Highland | Not stated | |
 | SPINE | Cambridge, Suffolk, Norfolk (associate from 2017) | Civica Spydus | Selected 2012 |
-| Gloucestershire and Swindon | Gloucestershire, Swindon | Capita Chorus (hosted) | Announced September 2013 |
+| Gloucestershire and Swindon | Gloucestershire, Swindon | Civica (replacing Capita Chorus) | Capita Chorus announced September 2013; joint award to Civica November 2019 |
 | Bedfordshire | Bedford, Central Bedfordshire | Axiell Galaxy | |
 | Tri-Borough | Hammersmith and Fulham, Kensington and Chelsea, Westminster | SirsiDynix Symphony | |
-| NI-Libraries.Net | Northern Ireland education and library boards | Axiell Galaxy | |
+| Libraries NI | Northern Ireland | Axiell Galaxy | Formed in 2009 from the Northern Ireland education and library boards |
 
 ## Key points
 

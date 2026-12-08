@@ -1,7 +1,7 @@
 ---
-title: "PTFS Europe"
-website: "https://www.ptfs-europe.com/"
+title: "Open Fifth"
+website: "https://openfifth.co.uk/"
 products: ["Koha","Evergreen","Rebus:list"]
 status: Active
-summary: "Implements, hosts and supports the open source Koha and Evergreen systems for UK public libraries."
+summary: "Formerly PTFS Europe. Supports Koha and Evergreen."
 ---

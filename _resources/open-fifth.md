@@ -1,9 +1,9 @@
 ---
-title: 'PTFS Europe'
-link: 'https://www.ptfs-europe.com/'
+title: 'Open Fifth'
+link: 'https://openfifth.co.uk/'
 type: Website
-publisher: 'PTFS Europe'
-summary: 'Supplier of Koha and other open source library systems to UK libraries.'
+publisher: 'Open Fifth'
+summary: 'Formerly PTFS Europe. Supports Koha and open source library systems.'
 topics: [Library management systems, Open source]
-tags: [PTFS Europe, Koha]
+tags: [Open Fifth, Koha]
 ---

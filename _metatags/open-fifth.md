@@ -1,4 +1,4 @@
 ---
-title: PTFS Europe
-hint: 'Supplier and supporter of open source library systems in the UK.'
+title: Open Fifth
+hint: 'Open source library systems supplier.'
 ---

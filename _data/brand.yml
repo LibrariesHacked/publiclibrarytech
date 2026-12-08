@@ -22,6 +22,8 @@ comments:
 footer_links:
   - label: Tags
     url: /tags/
+  - label: Style guide
+    url: /style-guide/
   - label: Privacy
     url: /privacy/
   - label: Accessibility

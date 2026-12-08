@@ -21,7 +21,7 @@ A timeline of public lending right (PLR) in the UK, from the first campaign to l
 | November 1992 | EU directive 92/100/EEC on rental and lending right takes effect. |
 | 2012 to 2021 | Rate per loan rises from 6.05p (2012) to 11.26p (2021). |
 | 2013 | PLR is incorporated into the British Library. |
-| 2022 | DCMS consults on a rate per loan of 30.53p for 2021 to 2022. Libraries Hacked responds. |
+| 2022 | DCMS consults on a rate per loan of 30.53p for 2021 to 2022. |
 | 28 June 2023 | DCMS consults on technical amendments. One change lets the British Library increase the sample, with the option of collecting comprehensive loans data from all UK library authorities. |
 | October 2023 | Changes to PLR legislation take effect. The British Library begins steadily adding library services to the loans data it collects. |
 | 1 July 2025 | PLR figures are no longer based on a sample. They use national loans data from all UK public libraries. |
