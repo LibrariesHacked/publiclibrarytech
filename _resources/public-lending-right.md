@@ -5,6 +5,6 @@ type: Blog post
 publisher: Libraries Hacked blog
 date: 2022-01-05
 summary: How public lending right data works and what it could be used for.
-topics: [Open data]
+topics: [Open source & data]
 tags: [Statistics]
 ---

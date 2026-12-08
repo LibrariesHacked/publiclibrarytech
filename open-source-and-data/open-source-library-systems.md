@@ -1,6 +1,6 @@
 ---
 title: Open source systems
-parent: Open source
+parent: Open source & data
 tags: [Koha, Evergreen, Open Fifth]
 published: true
 ---

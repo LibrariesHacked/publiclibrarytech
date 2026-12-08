@@ -55,8 +55,7 @@ aliases:
       - Community engagement
       - Consortia
       - National catalogue and digital infrastructure
-      - Open source
-      - Open data
+      - Open source & data
       - Public lending right
       - Artificial intelligence
       - Strategy and policy
@@ -151,8 +150,7 @@ collections:
       - { name: community_engagement_index, label: Community engagement, file: community-engagement/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: consortia_index, label: Consortia, file: consortia/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: national_catalogue_index, label: National catalogue and digital infrastructure, file: national-catalogue/index.md, fields: *SECTION_INDEX_FIELDS }
-      - { name: open_source_index, label: Open source, file: open-source/index.md, fields: *SECTION_INDEX_FIELDS }
-      - { name: open_data_index, label: Open data, file: open-data/index.md, fields: *SECTION_INDEX_FIELDS }
+      - { name: open_source_and_data_index, label: "Open source & data", file: open-source-and-data/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: public_lending_right_index, label: Public lending right, file: public-lending-right/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: artificial_intelligence_index, label: Artificial intelligence, file: artificial-intelligence/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: strategy_and_policy_index, label: Strategy and policy, file: strategy-and-policy/index.md, fields: *SECTION_INDEX_FIELDS }
@@ -220,8 +218,7 @@ collections:
   - { name: community_engagement, label: Community engagement pages, folder: community-engagement, create: true, filter: { field: parent, value: Community engagement }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Community engagement }] }
   - { name: consortia, label: Consortia pages, folder: consortia, create: true, filter: { field: parent, value: Consortia }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Consortia }] }
   - { name: national_catalogue, label: National catalogue pages, folder: national-catalogue, create: true, filter: { field: parent, value: National catalogue }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: National catalogue }] }
-  - { name: open_source, label: Open source pages, folder: open-source, create: true, filter: { field: parent, value: Open source }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Open source }] }
-  - { name: open_data, label: Open data pages, folder: open-data, create: true, filter: { field: parent, value: Open data }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Open data }] }
+  - { name: open_source_and_data, label: "Open source & data pages", folder: open-source-and-data, create: true, filter: { field: parent, value: "Open source & data" }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: "Open source & data" }] }
   - { name: public_lending_right, label: Public lending right pages, folder: public-lending-right, create: true, filter: { field: parent, value: Public lending right }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Public lending right }] }
   - { name: artificial_intelligence, label: Artificial intelligence pages, folder: artificial-intelligence, create: true, filter: { field: parent, value: Artificial intelligence }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Artificial intelligence }] }
   - { name: strategy_and_policy, label: Strategy and policy pages, folder: strategy-and-policy, create: true, filter: { field: parent, value: Strategy and policy }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Strategy and policy }] }

@@ -1,9 +1,9 @@
 ---
 title: Useful resources
-parent: Open source
+parent: Open source & data
 layout: data_list
 list: resources
-topic: Open source
+topic: Open source & data
 nav_order: 99
 published: true
 ---

@@ -5,6 +5,6 @@ type: Dataset
 publisher: 'DCMS'
 date: 2016-07-01
 summary: 'Definitive list of static libraries in England as at 1 July 2016, under the Open Government Licence.'
-topics: [Open data]
+topics: [Open source & data]
 tags: [Statistics, Policy]
 ---

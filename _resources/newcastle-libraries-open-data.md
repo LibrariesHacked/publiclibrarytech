@@ -5,6 +5,6 @@ type: Dataset
 publisher: 'Newcastle City Council'
 date: 2016-03-01
 summary: 'Visitor, loan, enquiry, PC use and catalogue data published as open data by Newcastle Libraries.'
-topics: [Open data]
+topics: [Open source & data]
 tags: [Case study]
 ---

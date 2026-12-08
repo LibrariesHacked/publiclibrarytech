@@ -4,6 +4,6 @@ link: "https://www.gov.uk/government/publications/list-of-contents-for-the-core-
 type: Dataset
 publisher: DCMS
 summary: List of contents of the core dataset for libraries in England.
-topics: [Open data]
+topics: [Open source & data]
 tags: [Statistics]
 ---

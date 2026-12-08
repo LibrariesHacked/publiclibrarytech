@@ -1,6 +1,6 @@
 ---
 title: Mobile libraries
-parent: Open data
+parent: Open source & data
 tags: [Mobile libraries]
 published: true
 ---
