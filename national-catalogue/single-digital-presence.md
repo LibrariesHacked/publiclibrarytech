@@ -4,6 +4,7 @@ parent: National catalogue
 tags: [Single digital presence, Policy]
 source: LGLibTech
 source_url: https://lglibtech.com/shared_services
+editorial_reviewed: true
 published: true
 ---
 The "single digital presence" (SDP) is the long-running proposal for one national online platform for UK public libraries. It is now delivered as [LibraryOn](https://libraryon.org/about).

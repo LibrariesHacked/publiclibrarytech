@@ -6,6 +6,7 @@ synopsis: 'The British Library announced an 18-month scoping project, funded by 
 tags: [Single digital presence]
 source: LGLibTech
 source_url: https://lglibtech.com/national_catalogue
+editorial_reviewed: true
 published: true
 ---
 

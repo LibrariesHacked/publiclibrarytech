@@ -6,6 +6,7 @@ synopsis: 'Arts Council England announced further funding for the British Librar
 tags: [Single digital presence]
 source: LGLibTech
 source_url: https://lglibtech.com/national_catalogue
+editorial_reviewed: true
 published: true
 ---
 

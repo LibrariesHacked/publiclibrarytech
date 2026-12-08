@@ -5,6 +5,7 @@ date: 2021-10-27
 tags: [Innovative]
 source: LGLibTech
 source_url: https://lglibtech.com/dialogues_-_library_technology
+editorial_reviewed: true
 published: true
 ---
 

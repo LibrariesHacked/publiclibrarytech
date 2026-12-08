@@ -5,6 +5,7 @@ tags: [Market consolidation]
 source: LGLibTech
 source_url: https://lglibtech.com/market_consolidation
 nav_order: 3
+editorial_reviewed: true
 published: true
 ---
 

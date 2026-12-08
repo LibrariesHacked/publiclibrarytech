@@ -3,6 +3,7 @@ title: Webinars
 layout: dated_listing
 nav_order: 2
 has_children: true
+editorial_reviewed: true
 published: true
 ---
 

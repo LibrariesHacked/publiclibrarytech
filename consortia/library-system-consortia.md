@@ -4,10 +4,11 @@ parent: Consortia
 tags: [SirsiDynix, Civica, Axiell]
 source: LGLibTech
 source_url: https://lglibtech.com/shared_services
+editorial_reviewed: true
 published: true
 ---
 
-Contract awards are listed under {% link procurement/procurement-notices.md %}. Membership as recorded on the old wiki.
+Contract awards are listed under {% link procurement/procurement-notices.md %}. Membership and systems for UK library consortia:
 
 | Consortium | Member authorities | System | Since / notes |
 |---|---|---|---|

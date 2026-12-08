@@ -6,6 +6,7 @@ synopsis: 'Capita agreed to sell Education Software Solutions (ESS), which inclu
 tags: [ESS, Market consolidation]
 source: LGLibTech
 source_url: https://lglibtech.com/market_overview
+editorial_reviewed: true
 published: true
 ---
 

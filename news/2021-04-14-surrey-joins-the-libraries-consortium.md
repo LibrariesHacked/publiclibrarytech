@@ -6,6 +6,7 @@ synopsis: 'Surrey announced it was joining The Libraries Consortium, with access
 tags: [SirsiDynix]
 source: LGLibTech
 source_url: https://lglibtech.com/shared_services
+editorial_reviewed: true
 published: true
 ---
 

@@ -4,6 +4,7 @@ parent: Self service
 tags: [RFID, Staff-less libraries]
 source: LGLibTech
 source_url: https://lglibtech.com/rfid_in_libraries
+editorial_reviewed: true
 published: true
 ---
 

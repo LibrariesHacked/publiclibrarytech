@@ -4,6 +4,7 @@ parent: Briefing papers
 
 source: LGLibTech
 source_url: https://lglibtech.com/briefing_papers
+editorial_reviewed: true
 published: true
 ---
 

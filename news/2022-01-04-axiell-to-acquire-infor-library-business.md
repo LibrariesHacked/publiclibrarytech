@@ -6,6 +6,7 @@ synopsis: 'Axiell announced an agreement to acquire Infor Library & Information 
 tags: [Axiell, Market consolidation]
 source: LGLibTech
 source_url: https://lglibtech.com/market_overview
+editorial_reviewed: true
 published: true
 ---
 

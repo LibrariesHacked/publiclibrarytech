@@ -6,6 +6,7 @@ synopsis: 'Innovative, a ProQuest company, announced that its Polaris ILS, the l
 tags: [Innovative]
 source: LGLibTech
 source_url: https://lglibtech.com/market_overview
+editorial_reviewed: true
 published: true
 ---
 

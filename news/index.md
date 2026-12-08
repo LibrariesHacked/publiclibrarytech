@@ -3,6 +3,7 @@ title: News
 layout: dated_listing
 nav_order: 1
 nav_exclude: false
+editorial_reviewed: true
 published: true
 ---
 

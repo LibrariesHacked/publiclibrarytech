@@ -5,6 +5,7 @@ tags: [Business case]
 source: LGLibTech
 source_url: https://lglibtech.com/lms_business_case
 nav_order: 2
+editorial_reviewed: true
 published: true
 ---
 
@@ -21,4 +22,4 @@ Council reports show how library services justify replacing or sharing a system.
 
 ## Using the records
 
-Filter the table for "Business case" and compare capital cost, annual support and the savings claimed. Figures are from the reports at the time and are not adjusted for inflation.
+Check entries marked **Business case** in [procurement notices]({% link procurement/procurement-notices.md %}) to compare capital cost, annual support and projected savings. Figures are from the reports at the time and are not adjusted for inflation.

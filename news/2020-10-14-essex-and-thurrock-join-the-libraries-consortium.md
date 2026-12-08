@@ -6,6 +6,7 @@ synopsis: 'SirsiDynix announced that Essex and Thurrock library services were jo
 tags: [SirsiDynix]
 source: LGLibTech
 source_url: https://lglibtech.com/shared_services
+editorial_reviewed: true
 published: true
 ---
 

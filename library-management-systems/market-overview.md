@@ -5,6 +5,7 @@ tags: [Statistics, Market consolidation]
 source: LGLibTech
 source_url: https://lglibtech.com/market_overview
 nav_order: 1
+editorial_reviewed: true
 published: true
 ---
 

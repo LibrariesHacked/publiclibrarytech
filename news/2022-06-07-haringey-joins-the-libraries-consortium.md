@@ -6,6 +6,7 @@ synopsis: 'Haringey announced it was joining The Libraries Consortium, then 22 l
 tags: [SirsiDynix]
 source: LGLibTech
 source_url: https://lglibtech.com/shared_services
+editorial_reviewed: true
 published: true
 ---
 

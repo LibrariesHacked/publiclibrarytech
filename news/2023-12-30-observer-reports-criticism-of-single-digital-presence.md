@@ -6,6 +6,7 @@ synopsis: 'The Observer reported campaigners criticising delays and spending on 
 tags: [Single digital presence, Policy]
 source: LGLibTech
 source_url: https://lglibtech.com/shared_services
+editorial_reviewed: true
 published: true
 ---
 

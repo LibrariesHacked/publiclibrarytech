@@ -6,6 +6,7 @@ synopsis: 'A British Library report for Arts Council England and the Carnegie UK
 tags: [Single digital presence, Policy]
 source: LGLibTech
 source_url: https://lglibtech.com/national_catalogue
+editorial_reviewed: true
 published: true
 ---
 
