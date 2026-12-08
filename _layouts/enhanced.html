@@ -4,6 +4,12 @@ layout: default
 
 {% include components/banner.html %}
 
+{% if page.url == '/' %}
+<div class="home-hero">
+  <img src="{{ '/assets/images/logo-large.svg' | relative_url }}" alt="{{ site.title }}" class="home-logo" />
+</div>
+{% endif %}
+
 {% if page.layout == 'dated' or page.layout == 'dated_listing' or page.layout == 'data_list' or page.editorial_reviewed %}
   {{ content }}
 {% else %}

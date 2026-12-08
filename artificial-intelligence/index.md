@@ -1,6 +1,6 @@
 ---
 title: Artificial intelligence
-nav_order: 18
+nav_order: 20
 has_children: true
 published: true
 ---

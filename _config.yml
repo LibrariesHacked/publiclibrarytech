@@ -5,11 +5,18 @@ theme: just-the-docs
 
 logo: "/assets/images/logo.svg"
 color_scheme: light
-search_enabled: false
+search_enabled: true
 heading_anchors: true
 back_to_top: true
 back_to_top_text: "Back to top"
 gh_edit_link: false
+
+aux_links:
+  "Tags": "/tags/"
+  "Analytics": "/analytics/"
+  "Privacy": "/privacy/"
+  "Accessibility": "/accessibility/"
+aux_links_new_tab: false
 
 footer_content: "Content on Public library technology is licensed under CC0 1.0 Universal. Please refer to re-use permissions on third party content linked to from this site."
 
@@ -30,7 +37,7 @@ collections:
 # Brand colour, analytics, sponsors, banner and footer links are in _data/brand.yml
 defaults:
   - scope: { path: "", type: pages }
-    values: { layout: enhanced, search_exclude: true }
+    values: { layout: enhanced }
   - scope: { path: news, type: pages }
     values: { layout: dated, nav_exclude: true }
   - scope: { path: webinars, type: pages }

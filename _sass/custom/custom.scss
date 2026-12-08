@@ -15,6 +15,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+// Home page large logo hero
+.home-hero {
+  margin: 0.25rem 0 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--plt-border);
+}
+
+.home-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  width: 440px;
+}
+
 // Headings & typography
 .main-content {
   h1, h2, h3, h4 {
@@ -70,25 +84,49 @@ a:visited,
   color: var(--plt-brand, #1565c0) !important;
 }
 
-// Sidebar & navigation — tighten header-to-nav gap and keep nav items single-line
+// Sidebar, custom accessible scrollbar & navigation groupings
 .side-bar {
   background-color: var(--plt-surface);
   border-right: 1px solid var(--plt-border);
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 999px;
+
+    &:hover {
+      background-color: #94a3b8;
+    }
+  }
 }
 
 .site-header {
   height: auto;
   max-height: none;
-  min-height: 3.5rem;
+  min-height: 3.25rem;
   padding-top: 0.65rem;
   padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--plt-border);
 }
 
 .site-title {
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
   text-decoration: none !important;
+}
+
+.site-logo {
+  max-height: 2rem;
+  width: auto;
 }
 
 @media (min-width: 50rem) {
@@ -99,6 +137,15 @@ a:visited,
   .nav-list .nav-list-item {
     font-size: 0.875rem !important;
   }
+}
+
+// Logical group dividers in top-level navigation (after 3, 12, 17)
+.site-nav > .nav-list > .nav-list-item:nth-child(3),
+.site-nav > .nav-list > .nav-list-item:nth-child(12),
+.site-nav > .nav-list > .nav-list-item:nth-child(17) {
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid var(--plt-border);
 }
 
 .nav-list .nav-list-item .nav-list-link {
@@ -121,12 +168,24 @@ a:visited,
   }
 }
 
-// Tables — basic, clean, lightweight editorial style
+// Aux links in top header (Tags, Analytics, Privacy, Accessibility)
+.aux-nav .aux-nav-list-item a {
+  text-decoration: none !important;
+  color: var(--plt-muted) !important;
+  font-size: 0.85rem;
+
+  &:hover {
+    color: var(--plt-brand, #1565c0) !important;
+  }
+}
+
+// Tables — ultra-simple, clean, borderless except hairline row dividers
 .table-wrapper {
   box-shadow: none !important;
-  border: none;
+  border: none !important;
+  border-radius: 0 !important;
   overflow-x: auto;
-  margin-bottom: 1.5rem;
+  margin: 1rem 0 1.75rem;
 }
 
 .main-content table {
@@ -136,46 +195,43 @@ a:visited,
   font-size: 0.92rem;
 
   th {
-    background-color: transparent;
-    color: var(--plt-ink);
+    background-color: transparent !important;
+    color: var(--plt-muted);
     font-weight: 600;
+    font-size: 0.82rem;
     text-align: left;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    border-bottom: 2px solid var(--plt-border);
-    padding: 0.6rem 0.75rem;
+    border: none !important;
+    border-bottom: 1.5px solid var(--plt-border) !important;
+    padding: 0.55rem 0.75rem;
   }
 
   td {
-    background-color: transparent;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    border-bottom: 1px solid var(--plt-border);
-    padding: 0.6rem 0.75rem;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--plt-border) !important;
+    padding: 0.65rem 0.75rem;
     vertical-align: top;
   }
 
   tbody tr:hover td {
-    background-color: var(--plt-surface);
+    background-color: var(--plt-surface) !important;
   }
 }
 
 table.display td {
-  background-color: transparent;
+  background-color: transparent !important;
 }
 
-// Stylised news & dated listing
+// Clean two-column listings (News, Webinars, Resources, Procurements, Suppliers)
 .dated-list {
-  margin-top: 1rem;
+  margin: 1rem 0 1.75rem;
   border-top: 1px solid var(--plt-border);
 }
 
 .dated-list-item {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 0.5rem 1.25rem;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.35rem 1.25rem;
   padding: 0.85rem 0.5rem;
   border-bottom: 1px solid var(--plt-border);
   transition: background-color 0.15s ease;
@@ -198,12 +254,31 @@ table.display td {
   padding-top: 0.15rem;
 }
 
+.dated-list-meta {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--plt-muted);
+  opacity: 0.85;
+  margin-top: 0.1rem;
+  white-space: normal;
+}
+
 .dated-list-title {
   font-weight: 600;
   text-decoration: none !important;
 
   &:hover {
     text-decoration: underline !important;
+  }
+}
+
+.dated-list-inline-meta {
+  font-size: 0.86rem;
+  color: var(--plt-muted);
+
+  a {
+    color: var(--plt-muted);
   }
 }
 

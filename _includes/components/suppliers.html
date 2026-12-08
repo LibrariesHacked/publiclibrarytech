@@ -1,25 +1,20 @@
-{%- comment -%}Directory of library system suppliers.{%- endcomment -%}
+{%- comment -%}Clean directory of library system suppliers.{%- endcomment -%}
 {%- assign items = site.suppliers | where: "editorial_reviewed", true | sort: "title" -%}
 {%- if items.size > 0 -%}
-<div class="table-wrapper">
-  <table>
-    <thead>
-      <tr><th>Supplier</th><th>Products</th><th>Owner</th><th>Status</th></tr>
-    </thead>
-    <tbody>
-      {% for s in items %}
-      <tr>
-        <td>
-          {%- if s.website %}<a href="{{ s.website }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}
-          {%- if s.summary %}<br /><span class="text-small">{{ s.summary }}</span>{% endif %}
-        </td>
-        <td>{{ s.products | join: ", " }}</td>
-        <td>{{ s.owner }}</td>
-        <td>{{ s.status }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+<div class="dated-list">
+  {% for s in items %}
+  <article class="dated-list-item">
+    <div class="dated-list-date">
+      {%- if s.status %}{{ s.status }}{% endif -%}
+      {%- if s.owner %}<span class="dated-list-meta">{{ s.owner }}</span>{% endif -%}
+    </div>
+    <div class="dated-list-body">
+      {%- if s.website %}<a class="dated-list-title" href="{{ s.website }}">{{ s.title }}</a>{% else %}<span class="dated-list-title">{{ s.title }}</span>{% endif -%}
+      {%- if s.products and s.products.size > 0 %} <span class="dated-list-inline-meta">· {{ s.products | join: ", " }}</span>{% endif -%}
+      {%- if s.summary %}<div class="dated-list-synopsis"><p>{{ s.summary }}</p></div>{% endif -%}
+    </div>
+  </article>
+  {% endfor %}
 </div>
 {%- else -%}
 <p>No suppliers have been added yet.</p>

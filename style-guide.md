@@ -1,6 +1,7 @@
 ---
 title: Style guide
 nav_exclude: true
+search_exclude: true
 editorial_reviewed: true
 published: true
 ---

@@ -1,26 +1,21 @@
-{%- comment -%}Table of resources for a section. Usage: include components/resources.html topic="Open data"{%- endcomment -%}
+{%- comment -%}Clean listing of resources for a section. Usage: include components/resources.html topic="Open data"{%- endcomment -%}
 {%- assign items = site.resources | where_exp: "r", "r.topics contains include.topic" | sort: "date" | reverse -%}
 {%- if items.size > 0 -%}
-<div class="table-wrapper">
-  <table>
-    <thead>
-      <tr><th>Title</th><th>Type</th><th>Publisher</th><th>Date</th></tr>
-    </thead>
-    <tbody>
-      {% for r in items %}
-      <tr>
-        <td>
-          <a href="{{ r.link }}">{{ r.title }}</a>
-          {%- if r.archive_link %} (<a href="{{ r.archive_link }}">archived copy</a>){% endif %}
-          {%- if r.editorial_reviewed and r.summary %}<br /><span class="text-small">{{ r.summary }}</span>{% endif %}
-        </td>
-        <td>{{ r.type }}</td>
-        <td>{{ r.publisher }}</td>
-        <td>{{ r.date | date: "%-d %b %Y" }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+<div class="dated-list">
+  {% for r in items %}
+  <article class="dated-list-item">
+    <div class="dated-list-date">
+      {%- if r.date %}<time datetime="{{ r.date | date_to_xmlschema }}">{{ r.date | date: "%-d %b %Y" }}</time>{% endif -%}
+      {%- if r.type %}<span class="dated-list-meta">{{ r.type }}</span>{% endif -%}
+    </div>
+    <div class="dated-list-body">
+      <a class="dated-list-title" href="{{ r.link }}">{{ r.title }}</a>
+      {%- if r.publisher %} <span class="dated-list-inline-meta">· {{ r.publisher }}</span>{% endif -%}
+      {%- if r.archive_link %} <span class="dated-list-inline-meta">· <a href="{{ r.archive_link }}">archived copy</a></span>{% endif -%}
+      {%- if r.editorial_reviewed and r.summary %}<div class="dated-list-synopsis"><p>{{ r.summary }}</p></div>{% endif -%}
+    </div>
+  </article>
+  {% endfor %}
 </div>
 {%- else -%}
 <p>No resources have been added to this section yet.</p>

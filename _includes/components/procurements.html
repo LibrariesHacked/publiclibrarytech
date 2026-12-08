@@ -1,26 +1,21 @@
-{%- comment -%}Table of procurement notices, newest first.{%- endcomment -%}
+{%- comment -%}Clean listing of procurement notices, newest first.{%- endcomment -%}
 {%- assign items = site.procurements | where: "editorial_reviewed", true | sort: "date" | reverse -%}
 {%- if items.size > 0 -%}
-<div class="table-wrapper">
-  <table>
-    <thead>
-      <tr><th>Date</th><th>Authority</th><th>Supplier and system</th><th>Type</th><th>Value</th></tr>
-    </thead>
-    <tbody>
-      {% for p in items %}
-      <tr>
-        <td>{{ p.date | date: "%-d %b %Y" }}</td>
-        <td>
-          {%- if p.link %}<a href="{{ p.link }}">{{ p.authority }}</a>{% else %}{{ p.authority }}{% endif %}
-          {%- if p.summary %}<br /><span class="text-small">{{ p.summary }}</span>{% endif %}
-        </td>
-        <td>{{ p.supplier }}{% if p.system %} ({{ p.system }}){% endif %}</td>
-        <td>{{ p.type }}</td>
-        <td>{{ p.value }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+<div class="dated-list">
+  {% for p in items %}
+  <article class="dated-list-item">
+    <div class="dated-list-date">
+      {%- if p.date %}<time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d %b %Y" }}</time>{% endif -%}
+      {%- if p.type %}<span class="dated-list-meta">{{ p.type }}</span>{% endif -%}
+    </div>
+    <div class="dated-list-body">
+      {%- if p.link %}<a class="dated-list-title" href="{{ p.link }}">{{ p.authority }}</a>{% else %}<span class="dated-list-title">{{ p.authority }}</span>{% endif -%}
+      {%- if p.supplier %} <span class="dated-list-inline-meta">· {{ p.supplier }}{% if p.system %} ({{ p.system }}){% endif %}</span>{% endif -%}
+      {%- if p.value %} <span class="dated-list-inline-meta">· {{ p.value }}</span>{% endif -%}
+      {%- if p.summary %}<div class="dated-list-synopsis"><p>{{ p.summary }}</p></div>{% endif -%}
+    </div>
+  </article>
+  {% endfor %}
 </div>
 {%- else -%}
 <p>No procurement notices have been added yet.</p>
