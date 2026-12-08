@@ -1,5 +1,5 @@
 ---
-title: Independent Library Report for England (Sieghart Review), 2014
+title: Sieghart Review (2014)
 parent: Strategy and policy
 tags: [Policy]
 published: true

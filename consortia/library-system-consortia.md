@@ -1,5 +1,5 @@
 ---
-title: Library system consortia
+title: System consortia
 parent: Consortia
 tags: [SirsiDynix, Civica, Axiell]
 source: LGLibTech

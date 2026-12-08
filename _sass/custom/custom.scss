@@ -44,15 +44,24 @@ body {
   }
 }
 
-// Links
-a {
+// Links — override Just the Docs's default purple (#7253ed) hover & underline gradient
+a,
+a:visited,
+.main-content a,
+.main-content a:visited {
   color: var(--plt-brand, #1565c0);
+  background-image: none !important;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--plt-brand, #1565c0) 35%, transparent);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1.5px;
-  transition: color 0.15s ease, opacity 0.15s ease;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 
-  &:hover {
-    opacity: 0.82;
+  &:hover,
+  &:focus {
+    color: color-mix(in srgb, var(--plt-brand, #1565c0) 78%, #000000) !important;
+    text-decoration-color: currentColor;
+    background-image: none !important;
   }
 }
 
@@ -61,75 +70,151 @@ a {
   color: var(--plt-brand, #1565c0) !important;
 }
 
-// Sidebar & navigation
+// Sidebar & navigation — tighten header-to-nav gap and keep nav items single-line
 .side-bar {
   background-color: var(--plt-surface);
   border-right: 1px solid var(--plt-border);
 }
 
 .site-header {
+  height: auto;
+  max-height: none;
+  min-height: 3.5rem;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--plt-border);
 }
 
+.site-title {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  text-decoration: none !important;
+}
+
 @media (min-width: 50rem) {
+  .site-nav {
+    padding-top: 0.75rem !important;
+  }
+
   .nav-list .nav-list-item {
-    font-size: 0.9rem !important;
+    font-size: 0.875rem !important;
   }
 }
 
 .nav-list .nav-list-item .nav-list-link {
   border-radius: 6px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: background-color 0.15s ease, color 0.15s ease;
 
   &:hover {
     background-color: var(--plt-surface-alt);
+    color: var(--plt-ink) !important;
   }
 
   &.active {
     font-weight: 600;
-    color: var(--plt-brand, #1565c0);
+    color: var(--plt-brand, #1565c0) !important;
     background-color: color-mix(in srgb, var(--plt-brand, #1565c0) 10%, transparent);
   }
 }
 
-// Tables
+// Tables — basic, clean, lightweight editorial style
 .table-wrapper {
   box-shadow: none !important;
-  border: 1px solid var(--plt-border);
-  border-radius: var(--plt-radius);
+  border: none;
   overflow-x: auto;
+  margin-bottom: 1.5rem;
 }
 
 .main-content table {
   border-collapse: collapse;
   width: 100%;
+  box-shadow: none !important;
+  font-size: 0.92rem;
 
   th {
-    background-color: var(--plt-surface-alt);
+    background-color: transparent;
     color: var(--plt-ink);
     font-weight: 600;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    text-align: left;
+    border-top: none;
+    border-left: none;
+    border-right: none;
     border-bottom: 2px solid var(--plt-border);
+    padding: 0.6rem 0.75rem;
   }
 
-  td, th {
-    padding: 0.65rem 0.9rem;
+  td {
+    background-color: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
     border-bottom: 1px solid var(--plt-border);
+    padding: 0.6rem 0.75rem;
+    vertical-align: top;
   }
 
   tbody tr:hover td {
     background-color: var(--plt-surface);
   }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
 }
 
 table.display td {
-  background-color: var(--plt-surface);
+  background-color: transparent;
+}
+
+// Stylised news & dated listing
+.dated-list {
+  margin-top: 1rem;
+  border-top: 1px solid var(--plt-border);
+}
+
+.dated-list-item {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.5rem 1.25rem;
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--plt-border);
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--plt-surface);
+  }
+
+  @media (max-width: 36rem) {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+.dated-list-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--plt-muted);
+  white-space: nowrap;
+  padding-top: 0.15rem;
+}
+
+.dated-list-title {
+  font-weight: 600;
+  text-decoration: none !important;
+
+  &:hover {
+    text-decoration: underline !important;
+  }
+}
+
+.dated-list-synopsis {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--plt-muted);
+
+  p {
+    margin: 0;
+  }
 }
 
 // Callouts & announcements
@@ -172,7 +257,7 @@ table.display td {
 
     a {
       color: var(--plt-brand, #1565c0) !important;
-      text-decoration: none;
+      text-decoration: none !important;
     }
 
     &:hover {

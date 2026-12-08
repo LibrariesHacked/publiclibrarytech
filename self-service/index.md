@@ -1,5 +1,5 @@
 ---
-title: Self service and staff-less libraries
+title: Self service
 nav_order: 7
 has_children: true
 published: true

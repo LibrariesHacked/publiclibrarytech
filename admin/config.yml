@@ -8,8 +8,8 @@ backend:
 local_backend: true
 media_folder: assets/images
 public_folder: /assets/images
-site_url: https://example.org
-display_url: https://example.org
+site_url: https://www.publiclibrarytechnology.co.uk
+display_url: https://www.publiclibrarytechnology.co.uk
 
 aliases:
   - &TITLE { label: Title, name: title, widget: string }
@@ -45,7 +45,6 @@ aliases:
       - News
       - Webinars
       - Briefing papers
-      - Viewpoints
       - Systems used
       - Library management systems
       - Self service and staff-less libraries
@@ -142,7 +141,6 @@ collections:
       - { name: news_index, label: News, file: news/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: webinars_index, label: Webinars, file: webinars/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: briefing_papers_index, label: Briefing papers, file: briefing-papers/index.md, fields: *SECTION_INDEX_FIELDS }
-      - { name: viewpoints_index, label: Viewpoints, file: viewpoints/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: systems_used_index, label: Systems used, file: systems-used/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: library_management_systems_index, label: Library management systems, file: library-management-systems/index.md, fields: *SECTION_INDEX_FIELDS }
       - { name: self_service_index, label: Self service and staff-less libraries, file: self-service/index.md, fields: *SECTION_INDEX_FIELDS }
@@ -210,26 +208,25 @@ collections:
     fields: [*TITLE, *DATE, *SYNOPSIS, *TAGS, *BODY, *REVIEWED, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, { name: parent, widget: hidden, default: Webinars }]
 
   - { name: briefing_papers, label: Briefing papers, folder: briefing-papers, create: true, filter: { field: parent, value: Briefing papers }, fields: [*TITLE, *DATE, *TAGS, *BODY, *REVIEWED, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, { name: parent, widget: hidden, default: Briefing papers }] }
-  - { name: viewpoints, label: Viewpoints, folder: viewpoints, create: true, filter: { field: parent, value: Viewpoints }, fields: [*TITLE, *DATE, *TAGS, *BODY, *REVIEWED, *PUBLISHED, { name: parent, widget: hidden, default: Viewpoints }] }
 
   # Subject sections: one line each. Pages in the folder with a matching parent appear here.
   - { name: systems_used, label: Systems used pages, folder: systems-used, create: true, filter: { field: parent, value: Systems used }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Systems used }] }
-  - { name: library_management_systems, label: Library management systems pages, folder: library-management-systems, create: true, filter: { field: parent, value: Library management systems }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Library management systems }] }
-  - { name: self_service, label: Self service pages, folder: self-service, create: true, filter: { field: parent, value: Self service and staff-less libraries }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Self service and staff-less libraries }] }
+  - { name: library_management_systems, label: Library systems pages, folder: library-management-systems, create: true, filter: { field: parent, value: Library systems }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Library systems }] }
+  - { name: self_service, label: Self service pages, folder: self-service, create: true, filter: { field: parent, value: Self service }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Self service }] }
   - { name: access_systems, label: Access systems pages, folder: access-systems, create: true, filter: { field: parent, value: Access systems }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Access systems }] }
   - { name: booking_systems, label: Booking systems pages, folder: booking-systems, create: true, filter: { field: parent, value: Booking systems }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Booking systems }] }
   - { name: archive_systems, label: Archive systems pages, folder: archive-systems, create: true, filter: { field: parent, value: Archive systems }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Archive systems }] }
   - { name: wi_fi, label: Wi-Fi pages, folder: wi-fi, create: true, filter: { field: parent, value: Wi-Fi }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Wi-Fi }] }
   - { name: community_engagement, label: Community engagement pages, folder: community-engagement, create: true, filter: { field: parent, value: Community engagement }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Community engagement }] }
   - { name: consortia, label: Consortia pages, folder: consortia, create: true, filter: { field: parent, value: Consortia }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Consortia }] }
-  - { name: national_catalogue, label: National catalogue pages, folder: national-catalogue, create: true, filter: { field: parent, value: National catalogue and digital infrastructure }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: National catalogue and digital infrastructure }] }
+  - { name: national_catalogue, label: National catalogue pages, folder: national-catalogue, create: true, filter: { field: parent, value: National catalogue }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: National catalogue }] }
   - { name: open_source, label: Open source pages, folder: open-source, create: true, filter: { field: parent, value: Open source }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Open source }] }
   - { name: open_data, label: Open data pages, folder: open-data, create: true, filter: { field: parent, value: Open data }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Open data }] }
   - { name: public_lending_right, label: Public lending right pages, folder: public-lending-right, create: true, filter: { field: parent, value: Public lending right }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Public lending right }] }
   - { name: artificial_intelligence, label: Artificial intelligence pages, folder: artificial-intelligence, create: true, filter: { field: parent, value: Artificial intelligence }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Artificial intelligence }] }
   - { name: strategy_and_policy, label: Strategy and policy pages, folder: strategy-and-policy, create: true, filter: { field: parent, value: Strategy and policy }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Strategy and policy }] }
-  - { name: websites, label: "Websites, accessibility and security pages", folder: websites, create: true, filter: { field: parent, value: "Websites, accessibility and security" }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: "Websites, accessibility and security" }] }
-  - { name: procurement, label: Procurement pages, folder: procurement, create: true, filter: { field: parent, value: Procurement and business cases }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Procurement and business cases }] }
+  - { name: websites, label: "Websites & security pages", folder: websites, create: true, filter: { field: parent, value: "Websites & security" }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: "Websites & security" }] }
+  - { name: procurement, label: Procurement pages, folder: procurement, create: true, filter: { field: parent, value: Procurement }, fields: [*TITLE, *BODY, *REVIEWED, *TAGS, *PUBLISHED, *SOURCE_URL, *SOURCE, *ORIGINAL_DATE, *LAYOUT, *LIST, *TOPIC, *NAV_ORDER, { name: parent, widget: hidden, default: Procurement }] }
 
   # Structured records shown as tables on the site.
   - name: suppliers

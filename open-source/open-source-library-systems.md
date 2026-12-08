@@ -1,5 +1,5 @@
 ---
-title: Open source library systems
+title: Open source systems
 parent: Open source
 tags: [Koha, Evergreen, Open Fifth]
 published: true

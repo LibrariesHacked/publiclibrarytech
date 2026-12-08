@@ -1,6 +1,6 @@
 ---
 title: Market consolidation
-parent: Library management systems
+parent: Library systems
 tags: [Market consolidation]
 source: LGLibTech
 source_url: https://lglibtech.com/market_consolidation

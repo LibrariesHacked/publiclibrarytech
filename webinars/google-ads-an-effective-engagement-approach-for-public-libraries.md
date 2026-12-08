@@ -1,5 +1,5 @@
 ---
-title: 'Google Ads: an effective engagement approach for public libraries?'
+title: Google Ads engagement
 parent: Webinars
 date: 2023-05-17
 

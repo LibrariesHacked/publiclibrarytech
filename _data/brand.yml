@@ -7,9 +7,9 @@ announcement:
   link: ""
 
 analytics:
-  enabled: false
-  script_url: "https://analytics.example.org/script.js"
-  website_id: "REPLACE-WITH-WEBSITE-ID"
+  enabled: true
+  script_url: "https://analytics.librarydata.uk/script.js"
+  website_id: "ce007941-d483-4e7b-9f93-3f2bdd8b5280"
   share_url: ""
 
 carbon_badge: true

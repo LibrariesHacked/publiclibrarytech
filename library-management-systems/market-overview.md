@@ -1,6 +1,6 @@
 ---
 title: Market overview
-parent: Library management systems
+parent: Library systems
 tags: [Statistics, Market consolidation]
 source: LGLibTech
 source_url: https://lglibtech.com/market_overview

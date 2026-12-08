@@ -1,5 +1,5 @@
 ---
-title: National catalogue and digital infrastructure
+title: National catalogue
 nav_order: 14
 has_children: true
 published: true

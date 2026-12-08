@@ -2,7 +2,6 @@
 title: News
 layout: dated_listing
 nav_order: 1
-has_children: true
 published: true
 ---
 

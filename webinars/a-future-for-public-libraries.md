@@ -1,5 +1,5 @@
 ---
-title: 'A future for public libraries: Ken Chad in conversation with Tim Coates'
+title: A future for public libraries
 parent: Webinars
 date: 2022-12-07
 tags: [Policy]

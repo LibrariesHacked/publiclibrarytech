@@ -1,6 +1,6 @@
 ---
 title: Useful resources
-parent: Library management systems
+parent: Library systems
 layout: data_list
 list: resources
 topic: Library management systems

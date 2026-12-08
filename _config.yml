@@ -1,5 +1,6 @@
 title: Public library technology
 description: A starting point for anyone interested in technology in UK public libraries
+url: "https://www.publiclibrarytechnology.co.uk"
 theme: just-the-docs
 
 logo: "/assets/images/logo.svg"
@@ -31,11 +32,9 @@ defaults:
   - scope: { path: "", type: pages }
     values: { layout: enhanced, search_exclude: true }
   - scope: { path: news, type: pages }
-    values: { layout: dated }
+    values: { layout: dated, nav_exclude: true }
   - scope: { path: webinars, type: pages }
     values: { layout: dated }
-  - scope: { path: viewpoints, type: pages }
-    values: { layout: viewpoint }
 
 just_the_docs:
   collections:

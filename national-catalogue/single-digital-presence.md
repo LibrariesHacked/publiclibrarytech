@@ -1,6 +1,6 @@
 ---
-title: Single digital presence and LibraryOn
-parent: National catalogue and digital infrastructure
+title: Single digital presence
+parent: National catalogue
 tags: [Single digital presence, Policy]
 source: LGLibTech
 source_url: https://lglibtech.com/shared_services

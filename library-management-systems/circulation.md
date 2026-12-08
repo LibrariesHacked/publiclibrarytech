@@ -1,7 +1,6 @@
 ---
 title: Circulation
-parent: Library management systems
-
+parent: Library systems
 published: true
 ---
 

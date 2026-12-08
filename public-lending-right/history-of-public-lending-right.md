@@ -1,5 +1,5 @@
 ---
-title: History of public lending right in the UK
+title: History of PLR
 parent: Public lending right
 tags: [Policy, Statistics]
 source: Compiled from the sources listed at the end

@@ -4,12 +4,16 @@ Usage: {% include components/date_sorted_pages.html date_field="date_added" %}
 {%- endcomment -%}
 {%- assign field = include.date_field -%}
 {%- assign items = site.pages | where: "parent", page.title | sort: field | reverse -%}
-<ul>
+<div class="dated-list">
   {% for item in items %}
-  <li>
-    <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
-    {%- if item[field] %} <span class="text-grey-dk-000">{{ item[field] | date: "%-d %B %Y" }}</span>{% endif %}
-    {%- if item.editorial_reviewed and item.synopsis %}<div>{{ item.synopsis | markdownify }}</div>{% endif %}
-  </li>
+  <article class="dated-list-item">
+    <div class="dated-list-date">
+      {%- if item[field] %}<time datetime="{{ item[field] | date_to_xmlschema }}">{{ item[field] | date: "%-d %b %Y" }}</time>{% endif -%}
+    </div>
+    <div class="dated-list-body">
+      <a class="dated-list-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {%- if item.editorial_reviewed and item.synopsis %}<div class="dated-list-synopsis">{{ item.synopsis | markdownify }}</div>{% endif -%}
+    </div>
+  </article>
   {% endfor %}
-</ul>
+</div>

@@ -1,6 +1,6 @@
 ---
 title: Useful resources
-parent: Websites, accessibility and security
+parent: Websites & security
 layout: data_list
 list: resources
 topic: Websites, accessibility and security

@@ -1,7 +1,6 @@
 ---
 title: Cataloguing
-parent: Library management systems
-
+parent: Library systems
 published: true
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: Procurement and business cases
+title: Procurement
 nav_order: 19
 has_children: true
 published: true

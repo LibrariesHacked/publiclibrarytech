@@ -1,6 +1,6 @@
 ---
 title: Market overview
-parent: Self service and staff-less libraries
+parent: Self service
 nav_order: 1
 published: true
 ---

@@ -1,5 +1,5 @@
 ---
-title: 'New perspectives on the public library technology market'
+title: Library technology market
 parent: Webinars
 date: 2021-10-27
 tags: [Innovative]

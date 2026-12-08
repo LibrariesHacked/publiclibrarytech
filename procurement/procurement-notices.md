@@ -1,6 +1,6 @@
 ---
 title: Procurement notices
-parent: Procurement and business cases
+parent: Procurement
 layout: data_list
 list: procurements
 nav_order: 1

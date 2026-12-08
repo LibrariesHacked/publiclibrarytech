@@ -1,6 +1,6 @@
 ---
 title: Suppliers
-parent: Library management systems
+parent: Library systems
 layout: data_list
 list: suppliers
 nav_order: 2

@@ -1,6 +1,6 @@
 ---
 title: RFID
-parent: Self service and staff-less libraries
+parent: Self service
 tags: [RFID, Staff-less libraries]
 source: LGLibTech
 source_url: https://lglibtech.com/rfid_in_libraries

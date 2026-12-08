@@ -1,6 +1,6 @@
 ---
 title: Useful resources
-parent: Self service and staff-less libraries
+parent: Self service
 layout: data_list
 list: resources
 topic: Self service and staff-less libraries

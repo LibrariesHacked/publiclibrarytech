@@ -1,5 +1,5 @@
 ---
-title: 'Community engagement solutions for public libraries'
+title: Community engagement solutions
 parent: Briefing papers
 
 source: LGLibTech

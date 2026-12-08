@@ -7,7 +7,7 @@ This site does not ask for or store personal information.
 
 ## Analytics
 
-When analytics are switched on in the site settings, the site records anonymous page views to understand which content is used. [Name the analytics service and say whether it uses cookies.] The statistics are shown on the [analytics page]({% link analytics.md %}).
+When analytics are switched on in the site settings, the site records anonymous page views using Umami (`analytics.librarydata.uk`), which does not use cookies or collect personal data. The statistics are shown on the [analytics page]({% link analytics.md %}).
 
 ## Comments
 

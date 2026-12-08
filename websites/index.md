@@ -1,5 +1,5 @@
 ---
-title: Websites, accessibility and security
+title: Websites & security
 nav_order: 21
 has_children: true
 published: true

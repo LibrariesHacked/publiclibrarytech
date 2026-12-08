@@ -1,6 +1,6 @@
 ---
 title: Staff-less libraries
-parent: Self service and staff-less libraries
+parent: Self service
 tags: [Staff-less libraries, RFID, Bibliotheca]
 source: LGLibTech
 source_url: https://lglibtech.com/unstaffed_open_libraries

@@ -1,5 +1,5 @@
 ---
-title: Library management systems
+title: Library systems
 nav_order: 6
 has_children: true
 published: true

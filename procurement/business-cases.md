@@ -1,6 +1,6 @@
 ---
 title: Business cases
-parent: Procurement and business cases
+parent: Procurement
 tags: [Business case]
 source: LGLibTech
 source_url: https://lglibtech.com/lms_business_case
